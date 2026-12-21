@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/**": ["./.v0-cms/**/*.md"],
+  },
   async headers() {
     return [
       {
