@@ -31,18 +31,21 @@ const skills = [
   { name: "SolidWorks", level: 90, category: "3D Modeling" },
   { name: "Autodesk Inventor", level: 90, category: "3D Modeling" },
   { name: "Visio Pro", level: 90, category: "Documentation" },
-  { name: "CorelDraw", level: 80, category: "Graphics" },
+  { name: "Adobe Creative Cloud", level: 80, category: "Graphics" },
   { name: "MS Office", level: 80, category: "Productivity" },
 ];
 
 const experience = [
   {
-    period: "2022 - 2026",
+    period: "2022 - Present",
     company: "PT. Haneda Engineering Indonesia",
     role: "Mechanical & Electrical Design",
     location: "Indonesia",
     description:
-      "Make design machine, jig, panel control of the machine. Make a Manual book and user guide's, flowchart, timechart",
+      "Design automation machine layouts, jigs, control panels, and electrical wiring schematics.
+      Communicate directly with customers to clarify technical requirements and machine specifications before the design process starts.
+      Coordinate with customer engineering teams, maintenance personnel, and internal departments so that design requirements are properly addressed.
+      ",
     highlights: [
       "Machine Design",
       "Panel Control",
@@ -306,7 +309,7 @@ export default function Portfolio() {
                 ABDUL JAFAR
               </h1>
               <p className="text-xl md:text-2xl text-slate-600 mb-6">
-                Mechanical & Electrical Engineering
+                Mechanical & Electrical Design Engineer
               </p>
               <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-8">
                 Ready to collaborate on your next industrial engineering
@@ -383,7 +386,7 @@ export default function Portfolio() {
                   <div className="space-y-4">
                     <div className="flex items-center space-x-3">
                       <User className="h-5 w-5 text-blue-600" />
-                      <span className="font-semibold">32 years old</span>
+                      <span className="font-semibold">33 years old</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Briefcase className="h-5 w-5 text-blue-600" />
