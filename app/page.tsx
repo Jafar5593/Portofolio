@@ -617,7 +617,6 @@ export default function Portfolio() {
                         ))}
                       </div>
                     </div>
-
                     <div>
                       <h4 className="font-semibold text-slate-700 mb-2">
                         Technologies Used:
