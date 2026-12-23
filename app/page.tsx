@@ -1,11 +1,17 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
+import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import {
   Phone,
   Mail,
@@ -18,7 +24,7 @@ import {
   MessageCircle,
   GraduationCap,
   Globe,
-} from "lucide-react"
+} from "lucide-react";
 
 const skills = [
   { name: "AutoCAD", level: 80, category: "Design" },
@@ -27,7 +33,7 @@ const skills = [
   { name: "Visio Pro", level: 90, category: "Documentation" },
   { name: "CorelDraw", level: 80, category: "Graphics" },
   { name: "MS Office", level: 80, category: "Productivity" },
-]
+];
 
 const experience = [
   {
@@ -37,7 +43,12 @@ const experience = [
     location: "Indonesia",
     description:
       "Make design machine, jig, panel control of the machine. Make a Manual book and user guide's, flowchart, timechart",
-    highlights: ["Machine Design", "Panel Control", "Documentation", "Process Flow"],
+    highlights: [
+      "Machine Design",
+      "Panel Control",
+      "Documentation",
+      "Process Flow",
+    ],
   },
   {
     period: "2019 - 2020",
@@ -46,7 +57,11 @@ const experience = [
     location: "Taiwan",
     description:
       "Learn how to make dies stamping, repair of dies stamp, how to design die stamping. Learning workflow company and culture",
-    highlights: ["Die Stamping Design", "Equipment Repair", "Process Optimization"],
+    highlights: [
+      "Die Stamping Design",
+      "Equipment Repair",
+      "Process Optimization",
+    ],
   },
   {
     period: "2018 - 2020",
@@ -55,9 +70,13 @@ const experience = [
     location: "Indonesia",
     description:
       "Trial new project, Improvement existing project, Improvement workflow, Endurance process to know limit of workpiece, die stamp & other",
-    highlights: ["Project Management", "Process Improvement", "Quality Testing"],
+    highlights: [
+      "Project Management",
+      "Process Improvement",
+      "Quality Testing",
+    ],
   },
-]
+];
 
 const portfolioProjects = [
   {
@@ -66,7 +85,13 @@ const portfolioProjects = [
     description:
       "Advanced automated manufacturing system featuring multi-station assembly line with integrated pneumatic systems, conveyor mechanisms, and precision control components. Complete 3D assembly design showcasing complex mechanical integration and industrial automation solutions.",
     image: "/images/industrial-machine-assembly-new.png",
-    technologies: ["SolidWorks", "3D Modeling", "Assembly Design", "Mechanical Engineering", "Automation Systems"],
+    technologies: [
+      "SolidWorks",
+      "3D Modeling",
+      "Assembly Design",
+      "Mechanical Engineering",
+      "Automation Systems",
+    ],
     highlights: [
       "Multi-station automation",
       "Pneumatic integration",
@@ -81,9 +106,22 @@ const portfolioProjects = [
     description:
       "Comprehensive electrical panel design including detailed schematics, component layouts, and 3D assembly models. Features cable management, circuit breaker arrangements, and complete wiring documentation for production implementation.",
     image: "/images/electrical-panel-3d.png",
-    technologies: ["AutoCAD Electrical", "Autodesk Inventor", "3D Modeling", "Electrical Design"],
-    highlights: ["Electrical schematics", "3D panel assembly", "Component specification", "Production documentation"],
-    gallery: ["/images/electrical-panel-3d.png", "/images/electrical-panel-schematic.png"],
+    technologies: [
+      "AutoCAD Electrical",
+      "Autodesk Inventor",
+      "3D Modeling",
+      "Electrical Design",
+    ],
+    highlights: [
+      "Electrical schematics",
+      "3D panel assembly",
+      "Component specification",
+      "Production documentation",
+    ],
+    gallery: [
+      "/images/electrical-panel-3d.png",
+      "/images/electrical-panel-schematic.png",
+    ],
   },
   {
     title: "Manufacturing Jig Design",
@@ -91,8 +129,17 @@ const portfolioProjects = [
     description:
       "Custom jig and fixture design with detailed bill of materials and 2D fabrication drawings for production transfer.",
     image: "/images/manufacturing-jig-solidworks.png",
-    technologies: ["SolidWorks", "Autodesk Inventor", "BOM Creation", "2D Drafting"],
-    highlights: ["Precision tooling", "Manufacturing optimization", "Cost reduction"],
+    technologies: [
+      "SolidWorks",
+      "Autodesk Inventor",
+      "BOM Creation",
+      "2D Drafting",
+    ],
+    highlights: [
+      "Precision tooling",
+      "Manufacturing optimization",
+      "Cost reduction",
+    ],
   },
   {
     title: "Electrical Wiring Diagram",
@@ -100,8 +147,18 @@ const portfolioProjects = [
     description:
       "Comprehensive electrical wiring diagrams and circuit schematics featuring control systems, power distribution, and component interconnections. Detailed electrical drawings with proper symbols, wire numbering, and connection specifications for industrial automation systems.",
     image: "/images/electrical-wiring-diagram.png",
-    technologies: ["AutoCAD Electrical", "Circuit Design", "Electrical Schematics", "Control Systems"],
-    highlights: ["Circuit schematics", "Wire numbering", "Component specifications", "Control system design"],
+    technologies: [
+      "AutoCAD Electrical",
+      "Circuit Design",
+      "Electrical Schematics",
+      "Control Systems",
+    ],
+    highlights: [
+      "Circuit schematics",
+      "Wire numbering",
+      "Component specifications",
+      "Control system design",
+    ],
   },
   {
     title: "Pneumatic System Design",
@@ -109,7 +166,11 @@ const portfolioProjects = [
     description:
       "Detailed pneumatic diagrams and system layouts based on customer specifications and reference drawings.",
     technologies: ["AutoCAD", "Pneumatic Systems", "Technical Drawing"],
-    highlights: ["System integration", "Customer specifications", "Technical accuracy"],
+    highlights: [
+      "System integration",
+      "Customer specifications",
+      "Technical accuracy",
+    ],
   },
   {
     title: "User's Guide",
@@ -117,49 +178,70 @@ const portfolioProjects = [
     description:
       "Comprehensive repair and maintenance instruction manuals featuring detailed 3D CAD illustrations, step-by-step procedures, and safety guidelines for industrial equipment servicing.",
     image: "/images/users-guide.jpg",
-    technologies: ["Technical Writing", "3D CAD Illustration", "SolidWorks", "Documentation Design"],
-    highlights: ["Step-by-step instructions", "3D visual guides", "Safety protocols", "Maintenance procedures"],
+    technologies: [
+      "Technical Writing",
+      "3D CAD Illustration",
+      "SolidWorks",
+      "Documentation Design",
+    ],
+    highlights: [
+      "Step-by-step instructions",
+      "3D visual guides",
+      "Safety protocols",
+      "Maintenance procedures",
+    ],
   },
-]
+];
 
 export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState("hero")
-  const { scrollYProgress } = useScroll()
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
+  const [activeSection, setActiveSection] = useState("hero");
+  const { scrollYProgress } = useScroll();
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "about", "skills", "portfolio", "experience", "contact"]
-      const scrollPosition = window.scrollY + 100
+      const sections = [
+        "hero",
+        "about",
+        "skills",
+        "portfolio",
+        "experience",
+        "contact",
+      ];
+      const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
-        const element = document.getElementById(section)
+        const element = document.getElementById(section);
         if (element) {
-          const { offsetTop, offsetHeight } = element
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
+          const { offsetTop, offsetHeight } = element;
+          if (
+            scrollPosition >= offsetTop &&
+            scrollPosition < offsetTop + offsetHeight
+          ) {
+            setActiveSection(section);
+            break;
           }
         }
       }
-    }
+    };
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
+    const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }
+  };
 
   const openWhatsAppChat = () => {
-    const message = "Hello Abdul Jafar! I'm interested in discussing an industrial engineering project with you."
-    const whatsappUrl = `https://wa.me/628995473033?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, "_blank")
-  }
+    const message =
+      "Hello Abdul Jafar! I'm interested in discussing an industrial engineering project with you.";
+    const whatsappUrl = `https://wa.me/628995473033?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank");
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -173,24 +255,31 @@ export default function Portfolio() {
               className="text-2xl font-bold text-slate-800"
             ></motion.div>
             <div className="hidden md:flex space-x-6">
-              {["About", "Skills", "Portfolio", "Experience", "Contact"].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase())}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 ${
-                    activeSection === item.toLowerCase() ? "text-blue-600" : "text-slate-600"
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
+              {["About", "Skills", "Portfolio", "Experience", "Contact"].map(
+                (item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item.toLowerCase())}
+                    className={`text-sm font-medium transition-colors hover:text-blue-600 ${
+                      activeSection === item.toLowerCase()
+                        ? "text-blue-600"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+      <section
+        id="hero"
+        className="min-h-screen flex items-center justify-center relative overflow-hidden"
+      >
         <motion.div style={{ y }} className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
           <div className="absolute top-20 left-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl" />
@@ -213,11 +302,15 @@ export default function Portfolio() {
                 />
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-bold text-slate-800 mb-4 uppercase">ABDUL JAFAR</h1>
-              <p className="text-xl md:text-2xl text-slate-600 mb-6">Mechanical & Electrical Engineering</p>
+              <h1 className="text-5xl md:text-7xl font-bold text-slate-800 mb-4 uppercase">
+                ABDUL JAFAR
+              </h1>
+              <p className="text-xl md:text-2xl text-slate-600 mb-6">
+                Mechanical & Electrical Engineering
+              </p>
               <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-8">
-                Ready to collaborate on your next industrial engineering project. Let's connect and build something
-                amazing together!
+                Ready to collaborate on your next industrial engineering
+                project. Let's connect and build something amazing together!
               </p>
             </motion.div>
 
@@ -227,18 +320,23 @@ export default function Portfolio() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="flex flex-col sm:flex-row gap-4 justify-center items-center"
             >
-              <Button size="lg" className="bg-green-600 hover:bg-green-700" onClick={openWhatsAppChat}>
+              <Button
+                size="lg"
+                className="bg-green-600 hover:bg-green-700"
+                onClick={openWhatsAppChat}
+              >
                 <MessageCircle className="mr-2 h-4 w-4" />
                 Chat on WhatsApp
               </Button>
               <Button
                 onClick={() => {
-                  const link = document.createElement("a")
-                  link.href = "https://drive.google.com/uc?export=download&id=1bSmPe0GFAx9w6uz38PAZ9OfCIhBOZULr"
-                  link.download = "Abdul_Jafar_CV.pdf"
-                  document.body.appendChild(link)
-                  link.click()
-                  document.body.removeChild(link)
+                  const link = document.createElement("a");
+                  link.href =
+                    "https://drive.google.com/uc?export=download&id=1bSmPe0GFAx9w6uz38PAZ9OfCIhBOZULr";
+                  link.download = "Abdul_Jafar_CV.pdf";
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
                 }}
                 className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors"
               >
@@ -293,20 +391,25 @@ export default function Portfolio() {
                     </div>
                     <div className="flex items-center space-x-3">
                       <MapPin className="h-5 w-5 text-blue-600" />
-                      <span className="font-semibold">Karawang, Jawa Barat</span>
+                      <span className="font-semibold">
+                        Karawang, Jawa Barat
+                      </span>
                     </div>
                   </div>
 
                   <div className="pt-4 border-t border-slate-200 space-y-4">
                     <p className="text-slate-700 leading-relaxed">
-                      Experienced professional with more than 5 years in the manufacturing industry. Adaptive to change
-                      and has good analytical thinking and problem solving in facing various operational challenges.
+                      Mechanical and electrical design engineer with 5+ years in
+                      manufacturing, specializing in automation machine layouts,
+                      jigs, control panels, and wiring schematics. Experienced
+                      in turning customer requirements into machine designs and
+                      delivering operation manuals and maintenance checkpoints
+                      that guide customer maintenance teams.
                     </p>
                     <p className="text-slate-700 leading-relaxed">
-                      Logical thinking and sharp analysis, able to identify root causes accurately, and implement
-                      effective solutions that have long-term impacts. With a results-oriented work approach, I am ready
-                      to make a real contribution and be an important part in supporting the growth and competitiveness
-                      of the company.
+                      Skilled in solving technical problems through root cause
+                      analysis. Background in stamping die engineering,
+                      including an assignment at a head factory in Taiwan.
                     </p>
                   </div>
                 </CardContent>
@@ -325,16 +428,26 @@ export default function Portfolio() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center space-x-2 mb-4">
                     <GraduationCap className="h-5 w-5 text-blue-600" />
-                    <h3 className="font-bold text-lg text-slate-800">Education</h3>
+                    <h3 className="font-bold text-lg text-slate-800">
+                      Education
+                    </h3>
                   </div>
                   <div className="space-y-4">
                     <div className="pb-4 border-b border-slate-200">
-                      <p className="font-semibold text-slate-800">Bachelor of Industrial Engineering</p>
-                      <p className="text-sm text-slate-600">University of Singaperbangsa Karawang</p>
+                      <p className="font-semibold text-slate-800">
+                        Bachelor of Industrial Engineering
+                      </p>
+                      <p className="text-sm text-slate-600">
+                        University of Singaperbangsa Karawang
+                      </p>
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-800">Automotive Technician</p>
-                      <p className="text-sm text-slate-600">SMK Negeri 1 Karawang</p>
+                      <p className="font-semibold text-slate-800">
+                        Automotive Technician
+                      </p>
+                      <p className="text-sm text-slate-600">
+                        SMK Negeri 1 Karawang
+                      </p>
                     </div>
                   </div>
                 </CardContent>
@@ -344,30 +457,44 @@ export default function Portfolio() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center space-x-2 mb-4">
                     <Globe className="h-5 w-5 text-blue-600" />
-                    <h3 className="font-bold text-lg text-slate-800">Languages</h3>
+                    <h3 className="font-bold text-lg text-slate-800">
+                      Languages
+                    </h3>
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-700">Indonesia</span>
-                      <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                      <Badge
+                        variant="secondary"
+                        className="bg-blue-100 text-blue-800"
+                      >
                         Native
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-700">English</span>
-                      <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                      <Badge
+                        variant="secondary"
+                        className="bg-blue-100 text-blue-800"
+                      >
                         Basic
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-700">Mandarin</span>
-                      <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                      <Badge
+                        variant="secondary"
+                        className="bg-blue-100 text-blue-800"
+                      >
                         Basic
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-700">Japan</span>
-                      <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                      <Badge
+                        variant="secondary"
+                        className="bg-blue-100 text-blue-800"
+                      >
                         N5
                       </Badge>
                     </div>
@@ -404,11 +531,17 @@ export default function Portfolio() {
                 className="space-y-2"
               >
                 <div className="flex justify-between items-center">
-                  <span className="font-semibold text-slate-800">{skill.name}</span>
-                  <span className="text-sm text-slate-500">{skill.category}</span>
+                  <span className="font-semibold text-slate-800">
+                    {skill.name}
+                  </span>
+                  <span className="text-sm text-slate-500">
+                    {skill.category}
+                  </span>
                 </div>
                 <Progress value={skill.level} className="h-3" />
-                <div className="text-right text-sm text-slate-500">{skill.level}%</div>
+                <div className="text-right text-sm text-slate-500">
+                  {skill.level}%
+                </div>
               </motion.div>
             ))}
           </div>
@@ -425,11 +558,13 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold text-slate-800 mb-4">Portfolio</h2>
+            <h2 className="text-4xl font-bold text-slate-800 mb-4">
+              Portfolio
+            </h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
             <p className="text-slate-600 mt-4 max-w-2xl mx-auto">
-              Showcasing my engineering projects and technical expertise across various CAD platforms and industrial
-              applications.
+              Showcasing my engineering projects and technical expertise across
+              various CAD platforms and industrial applications.
             </p>
           </motion.div>
 
@@ -451,30 +586,49 @@ export default function Portfolio() {
                         className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                       />
                       <div className="absolute top-4 left-4">
-                        <Badge className="bg-blue-600 text-white">{project.category}</Badge>
+                        <Badge className="bg-blue-600 text-white">
+                          {project.category}
+                        </Badge>
                       </div>
                     </div>
                   )}
                   <CardHeader>
-                    <CardTitle className="text-xl text-slate-800">{project.title}</CardTitle>
-                    <CardDescription className="text-slate-600 leading-relaxed">{project.description}</CardDescription>
+                    <CardTitle className="text-xl text-slate-800">
+                      {project.title}
+                    </CardTitle>
+                    <CardDescription className="text-slate-600 leading-relaxed">
+                      {project.description}
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
-                      <h4 className="font-semibold text-slate-700 mb-2">Key Highlights:</h4>
+                      <h4 className="font-semibold text-slate-700 mb-2">
+                        Key Highlights:
+                      </h4>
                       <div className="flex flex-wrap gap-2">
                         {project.highlights.map((highlight, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs">
+                          <Badge
+                            key={idx}
+                            variant="outline"
+                            className="text-xs"
+                          >
                             {highlight}
                           </Badge>
                         ))}
                       </div>
                     </div>
+
                     <div>
-                      <h4 className="font-semibold text-slate-700 mb-2">Technologies Used:</h4>
+                      <h4 className="font-semibold text-slate-700 mb-2">
+                        Technologies Used:
+                      </h4>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech, idx) => (
-                          <Badge key={idx} variant="secondary" className="text-xs">
+                          <Badge
+                            key={idx}
+                            variant="secondary"
+                            className="text-xs"
+                          >
                             {tech}
                           </Badge>
                         ))}
@@ -498,7 +652,9 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold text-slate-800 mb-4">Experience</h2>
+            <h2 className="text-4xl font-bold text-slate-800 mb-4">
+              Experience
+            </h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
           </motion.div>
 
@@ -515,15 +671,25 @@ export default function Portfolio() {
                   <CardHeader>
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                       <div>
-                        <CardTitle className="text-xl text-slate-800">{exp.company}</CardTitle>
-                        <CardDescription className="text-lg font-medium text-blue-600">{exp.role}</CardDescription>
+                        <CardTitle className="text-xl text-slate-800">
+                          {exp.company}
+                        </CardTitle>
+                        <CardDescription className="text-lg font-medium text-blue-600">
+                          {exp.role}
+                        </CardDescription>
                       </div>
                       <div className="flex items-center space-x-4 mt-2 md:mt-0">
-                        <Badge variant="outline" className="flex items-center space-x-1">
+                        <Badge
+                          variant="outline"
+                          className="flex items-center space-x-1"
+                        >
                           <Calendar className="h-3 w-3" />
                           <span>{exp.period}</span>
                         </Badge>
-                        <Badge variant="outline" className="flex items-center space-x-1">
+                        <Badge
+                          variant="outline"
+                          className="flex items-center space-x-1"
+                        >
                           <MapPin className="h-3 w-3" />
                           <span>{exp.location}</span>
                         </Badge>
@@ -560,8 +726,8 @@ export default function Portfolio() {
             <h2 className="text-4xl font-bold mb-4">Let's Connect</h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
             <p className="text-slate-600 mt-4 max-w-2xl mx-auto">
-              Ready to collaborate on your next industrial engineering project? I'd love to hear from you and discuss
-              how we can work together.
+              Ready to collaborate on your next industrial engineering project?
+              I'd love to hear from you and discuss how we can work together.
             </p>
           </motion.div>
 
@@ -649,10 +815,11 @@ export default function Portfolio() {
       <footer className="bg-slate-950 text-white py-8">
         <div className="container mx-auto px-4 text-center">
           <p className="text-slate-400">
-            © 2024 Abdul Jafar. All rights reserved. Built with passion for industrial engineering excellence.
+            © 2024 Abdul Jafar. All rights reserved. Built with passion for
+            industrial engineering excellence.
           </p>
         </div>
       </footer>
     </div>
-  )
+  );
 }
