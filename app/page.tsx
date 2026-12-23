@@ -41,11 +41,10 @@ const experience = [
     company: "PT. Haneda Engineering Indonesia",
     role: "Mechanical & Electrical Design",
     location: "Indonesia",
-    description:
-      "Design automation machine layouts, jigs, control panels, and electrical wiring schematics.
+    description: `Design automation machine layouts, jigs, control panels, and electrical wiring schematics.
       Communicate directly with customers to clarify technical requirements and machine specifications before the design process starts.
       Coordinate with customer engineering teams, maintenance personnel, and internal departments so that design requirements are properly addressed.
-      ",
+      `,
     highlights: [
       "Machine Design",
       "Panel Control",
